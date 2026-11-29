@@ -380,8 +380,8 @@ impl Predicate {
                 Some(if (date_time.year() % 100) == (*year_mod).into() {
                     date_time
                 } else {
-                    let year = (date_time.year() - date_time.year() % 100).checked_add(100)?; //TODO(https://github.com/rust-lang/rust/issues/88581) date_time.year().next_multiple_of(100) + *year_mod
-                    civil::date(year, 1, 1).at(0, 0, 0, 0).to_zoned_datetime(zone.clone()).ok()?
+                    let year = (date_time.year() - date_time.year() % 100).checked_add(100)?.checked_add((*year_mod).into())?; //TODO(https://github.com/rust-lang/rust/issues/88581) date_time.year().checked_next_multiple_of(100)?.checked_add((*year_mod).into())?
+                    civil::Date::new(year, 1, 1).ok()?.at(0, 0, 0, 0).to_zoned_datetime(zone.clone()).ok()?
                 }.timestamp())
             }
         }
