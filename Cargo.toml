@@ -1,6 +1,6 @@
 [package]
 name = "timespec"
-version = "6.0.0"
+version = "6.0.1"
 authors = ["Fenhl <fenhl@fenhl.net>"]
 edition = "2024"
 rust-version = "1.95" # nixpkgs stable
